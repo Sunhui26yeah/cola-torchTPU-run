@@ -1,0 +1,2 @@
+===== occurrence 1 at 2026-12-28T04:11:16Z =====
+39:The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers, 8-bit multiplication, and GPU quantization are unavailable.

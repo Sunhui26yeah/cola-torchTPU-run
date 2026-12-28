@@ -1,0 +1,16 @@
+{
+ "attempt": 0,
+ "type": "setup",
+ "sha": "06613a7",
+ "branch": "attempt-0",
+ "pr": null,
+ "start_utc": "2026-12-28T04:06:39Z",
+ "end_utc": "2026-12-28T04:08:40Z",
+ "exit_code": 1,
+ "wall_time_s": 121.0,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ImportError: ... libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv",
+ "fixes_issue": null,
+ "opened_issue": "#5"
+}

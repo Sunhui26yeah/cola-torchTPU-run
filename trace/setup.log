@@ -1,0 +1,77 @@
+# Setup log (UTC). Failed setup steps are attempts (see trace/attempt-k/); successful ones are recorded here.
+
+## TPU VM issta-v5e1, setup try 1 = attempt 0 (FAILED; full output in trace/attempt-0/run.log)
+=== 2026-12-28T04:06:39Z STEP: python3 --version; nproc; free -g | head -2; df -h / | tail -1; du -sh ~/* ~/.cache/* 2>/dev/null | sort -h | tail -15
+=== 2026-12-28T04:06:39Z EXIT 0: python3 --version; nproc; free -g | head -2; df -h / | tail -1; du -sh ~/* ~/.cache/* 2>/dev/null | sort -h | tail -15
+=== 2026-12-28T04:06:39Z STEP: rm -rf ~/cola && git clone -q https://github.com/Sunhui26yeah/cola-torchTPU-run ~/cola && git -C ~/cola log --oneline -1
+=== 2026-12-28T04:06:43Z EXIT 0: rm -rf ~/cola && git clone -q https://github.com/Sunhui26yeah/cola-torchTPU-run ~/cola && git -C ~/cola log --oneline -1
+=== 2026-12-28T04:06:43Z STEP: python3.12 --version || (sudo apt-get update -qq && sudo apt-get install -y -qq python3.12 python3.12-venv) 2>&1 | tail -3
+=== 2026-12-28T04:06:44Z EXIT 0: python3.12 --version || (sudo apt-get update -qq && sudo apt-get install -y -qq python3.12 python3.12-venv) 2>&1 | tail -3
+=== 2026-12-28T04:06:44Z STEP: rm -rf ~/venv_cola_tpu && python3.12 -m venv ~/venv_cola_tpu && ~/venv_cola_tpu/bin/pip install -q -U pip 2>&1 | tail -2
+=== 2026-12-28T04:07:06Z EXIT 0: rm -rf ~/venv_cola_tpu && python3.12 -m venv ~/venv_cola_tpu && ~/venv_cola_tpu/bin/pip install -q -U pip 2>&1 | tail -2
+=== 2026-12-28T04:07:06Z STEP: ~/venv_cola_tpu/bin/pip install torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+=== 2026-12-28T04:07:51Z EXIT 0: ~/venv_cola_tpu/bin/pip install torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+=== 2026-12-28T04:07:51Z STEP: ~/venv_cola_tpu/bin/pip install -r ~/req_common.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+=== 2026-12-28T04:08:36Z EXIT 0: ~/venv_cola_tpu/bin/pip install -r ~/req_common.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+=== 2026-12-28T04:08:36Z STEP: ~/venv_cola_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, bitsandbytes, wandb; t=torch.ones(2,device="tpu"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__)'
+=== 2026-12-28T04:08:40Z EXIT 1: ~/venv_cola_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, bitsandbytes, wandb; t=torch.ones(2,device="tpu"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__)'
+
+## TPU VM issta-v5e1, setup try 2 (after attempt 0): torch==2.15.* pinned with torch_tpu==0.3.0, no numpy/protobuf pins — SUCCEEDED
+Shared pins (tools/req_common.txt):
+    transformers==4.47.1
+    datasets==3.2.0
+    tokenizers==0.21.0
+    wandb==0.19.1
+    loguru==0.7.3
+    bitsandbytes==0.45.0
+    tqdm==4.67.1
+    sentencepiece==0.2.0
+=== 2026-12-28T04:09:58Z STEP: python3 --version; nproc; free -g | head -2; df -h / | tail -1; du -sh ~/* ~/.cache/* 2>/dev/null | sort -h | tail -15
+Python 3.10.12
+24
+               total        used        free      shared  buff/cache   available
+Mem:              47           1          41           0           4          45
+/dev/root        97G  8.2G   89G   9% /
+0	/home/<user>/.cache/motd.legal-displayed
+4.0K	/home/<user>/req_common.txt
+4.0K	/home/<user>/tpu_setup.sh
+560K	/home/<user>/cola
+727M	/home/<user>/.cache/pip
+2.7G	/home/<user>/venv_cola_tpu
+=== 2026-12-28T04:09:58Z EXIT 0: python3 --version; nproc; free -g | head -2; df -h / | tail -1; du -sh ~/* ~/.cache/* 2>/dev/null | sort -h | tail -15
+=== 2026-12-28T04:09:58Z STEP: rm -rf ~/venv_cola_tpu && python3.12 -m venv ~/venv_cola_tpu && ~/venv_cola_tpu/bin/pip install -q -U pip 2>&1 | tail -2
+=== 2026-12-28T04:10:04Z EXIT 0: rm -rf ~/venv_cola_tpu && python3.12 -m venv ~/venv_cola_tpu && ~/venv_cola_tpu/bin/pip install -q -U pip 2>&1 | tail -2
+=== 2026-12-28T04:10:04Z STEP: ~/venv_cola_tpu/bin/pip install 'torch==2.15.*' torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+Installing collected packages: mpmath, typing-extensions, tensorboard-data-server, sympy, setuptools, pyzmq, psutil, protobuf, pillow, packaging, numpy, networkx, markupsafe, markdown, libtpu, immutabledict, fsspec, frozendict, filelock, absl-py, werkzeug, portpicker, jinja2, grpcio, torch, tensorboard, torch_tpu
+
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 packaging-26.4 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 setuptools-84.2.1 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.15.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+=== 2026-12-28T04:10:40Z EXIT 0: ~/venv_cola_tpu/bin/pip install 'torch==2.15.*' torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+=== 2026-12-28T04:10:40Z STEP: ~/venv_cola_tpu/bin/pip install -r ~/req_common.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+tensorboard 2.22.0 requires protobuf<8.0.0,>=6.31.1, but you have protobuf 5.29.6 which is incompatible.
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.9.0 attrs-26.1.0 bitsandbytes-0.45.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 datasets-3.2.0 dill-0.3.8 docker-pycreds-0.4.0 frozenlist-1.8.0 fsspec-2024.9.0 gitdb-4.0.12 gitpython-3.2.1 hf-xet-1.8.2 huggingface-hub-0.36.2 idna-3.22 loguru-0.7.3 multidict-7.3.0 multiprocess-0.70.16 pandas-3.1.2 platformdirs-4.16.0 propcache-0.5.4 protobuf-5.29.6 pyarrow-27.0.0 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 pyyaml-6.0.5 regex-2026.12.31 requests-2.34.2 safetensors-0.8.0 sentencepiece-0.2.0 sentry-sdk-3.1.0 setproctitle-1.3.8 six-1.17.0 smmap-5.0.3 tokenizers-0.21.0 tqdm-4.67.1 transformers-4.47.1 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 wandb-0.19.1 xxhash-4.1.0 yarl-1.25.1
+=== 2026-12-28T04:11:10Z EXIT 0: ~/venv_cola_tpu/bin/pip install -r ~/req_common.txt --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+=== 2026-12-28T04:11:10Z STEP: ~/venv_cola_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, bitsandbytes, wandb; t=torch.ones(2,device="tpu"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__)'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798431072.507925    3109 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/<user>/venv_cola_tpu/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798431074.194677    3109 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798431074.196255    3109 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers, 8-bit multiplication, and GPU quantization are unavailable.
+I0000 00:00:1798431076.094226    3109 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798431076.490693    3109 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798431076.502747    3276 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798431076.502760    3276 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798431077.760313    3109 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798431077.760339    3109 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+2.15.0+cpu tensor([2., 2.]) 4.47.1 3.2.0
+=== 2026-12-28T04:11:19Z EXIT 0: ~/venv_cola_tpu/bin/python -c 'import torch, torch_tpu, transformers, datasets, bitsandbytes, wandb; t=torch.ones(2,device="tpu"); print(torch.__version__, (t*2).cpu(), transformers.__version__, datasets.__version__)'
