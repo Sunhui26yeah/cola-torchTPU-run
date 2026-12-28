@@ -1,0 +1,9 @@
+===== occurrence 1 at 2026-12-28T04:31:10Z =====
+ssh: connect to host <tpu-ip> port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host <tpu-ip> port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host <tpu-ip> port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host <tpu-ip> port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].

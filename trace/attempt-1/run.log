@@ -1,0 +1,70 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798432357.436588    2302 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/<user>/venv_cola_tpu/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798432360.339261    2302 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798432360.341265    2302 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798432363.188000    2975 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/<user>/venv_cola_tpu/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798432364.477929    2975 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798432364.479413    2975 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers, 8-bit multiplication, and GPU quantization are unavailable.
+Starting script
+I0000 00:00:1798432371.338210    2975 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798432373.127291    2975 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+Traceback (most recent call last):
+  File "/home/<user>/cola/main.py", line 726, in <module>
+    main(args)
+  File "/home/<user>/cola/main.py", line 193, in main
+    torch.cuda.set_device(local_rank)
+  File "/home/<user>/venv_cola_tpu/lib/python3.12/site-packages/torch/cuda/__init__.py", line 776, in set_device
+    torch._C._cuda_setDevice(device)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'torch._C' has no attribute '_cuda_setDevice'
+I0000 00:00:1798432373.272183    2975 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798432373.272208    2975 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+E1228 04:32:54.987000 2302 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 0 (pid: 2975) of binary: /home/<user>/venv_cola_tpu/bin/python3.12
+Traceback (most recent call last):
+  File "/home/<user>/venv_cola_tpu/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/<user>/venv_cola_tpu/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola_tpu/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/home/<user>/venv_cola_tpu/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/home/<user>/venv_cola_tpu/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola_tpu/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+main.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-28_04:32:54
+  host      : t1v-n-5a2514ba-w-0.us-south1-a.c.huis-project-477518.internal
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 2975) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
