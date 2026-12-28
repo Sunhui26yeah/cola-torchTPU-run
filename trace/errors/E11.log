@@ -1,0 +1,13 @@
+===== occurrence 1 at 2026-12-28T04:35:15Z =====
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+gloo ok
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/<user>/probe1.py", line 5, in <module>
+[rank0]:     d = torch.device("tpu:0"); print("device", d, torch.tpu.device_count() if hasattr(torch,"tpu") else "no torch.tpu")
+[rank0]:                                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola_tpu/lib/python3.12/site-packages/torch_tpu/_internal/utils/annotations.py", line 277, in wrapper
+[rank0]:     raise RuntimeError(f"{msg} {reason}" if reason else msg)
+[rank0]: RuntimeError: device_count is internal to TorchTPU and can only be called by the PyTorch framework (torch and torch_tpu). Use torch.accelerator.device_count instead.
