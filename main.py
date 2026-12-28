@@ -214,6 +214,7 @@ def main(args):
 
     logger.info("Process group initialized")
     device = f"tpu:{local_rank}" if on_tpu else f"cuda:{local_rank}"
+    accel = torch.accelerator if on_tpu else torch.cuda  # TorchTPU: memory statistics
 
     if args.total_batch_size is not None:
         if args.gradient_accumulation is None:
@@ -499,10 +500,10 @@ def main(args):
     # TRAINING LOOP
     # ##############################
 
-    max_memory = torch.cuda.max_memory_allocated()
+    max_memory = accel.max_memory_allocated()
     if global_rank == 0:
         logger.info(f"Maximum memory allocated before training: {max_memory} bytes\n")
-    torch.cuda.reset_peak_memory_stats()
+    accel.reset_peak_memory_stats()
     # pdb.set_trace()
     for batch_idx, batch in enumerate(train_dataloader):
         if batch_idx // args.gradient_accumulation < update_step:
@@ -635,8 +636,8 @@ def main(args):
         tokens_seen_before = tokens_seen
         batches_in_update = args.gradient_accumulation * world_size
 
-        max_memory = torch.cuda.max_memory_allocated()
-        torch.cuda.reset_peak_memory_stats()
+        max_memory = accel.max_memory_allocated()
+        accel.reset_peak_memory_stats()
 
         if global_rank == 0:
             wandb.log(
@@ -700,7 +701,7 @@ def main(args):
     import gc
 
     gc.collect()
-    torch.cuda.empty_cache()
+    accel.empty_cache()
 
     total_loss, evaluated_on_tokens = evaluate_model(
         model,
