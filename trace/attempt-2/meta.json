@@ -1,0 +1,66 @@
+{
+ "attempt": 2,
+ "type": "smoke",
+ "sha": "66014a1",
+ "branch": "attempt-2",
+ "pr": 15,
+ "start_utc": "2026-12-28T04:37:11Z",
+ "end_utc": "2026-12-28T04:42:52Z",
+ "exit_code": 0,
+ "wall_time_s": 341.0,
+ "consistency": {
+  "mode": "smoke",
+  "criteria": [
+   {
+    "id": "S1",
+    "metric": "completion: optimizer steps / evals (tpu vs gpu; exit code and checkpoints checked separately)",
+    "tpu": 61,
+    "gpu": 61,
+    "diff": 0,
+    "threshold": "61 steps, 2 evals",
+    "pass": true
+   },
+   {
+    "id": "S2",
+    "metric": "training loss, first optimizer step",
+    "tpu": 10.438694953918457,
+    "gpu": 10.438698768615723,
+    "diff": -3.814697265625e-06,
+    "threshold": 0.05,
+    "pass": true
+   },
+   {
+    "id": "S3",
+    "metric": "training loss, mean of last 10 steps",
+    "tpu": 7.767527437210083,
+    "gpu": 7.767685794830323,
+    "diff": -0.00015835762023996836,
+    "threshold": 0.15,
+    "pass": true
+   },
+   {
+    "id": "S4",
+    "metric": "validation loss, final evaluation",
+    "tpu": 7.536561965942383,
+    "gpu": 7.536706924438477,
+    "diff": -0.00014495849609375,
+    "threshold": 0.15,
+    "pass": true
+   },
+   {
+    "id": "S5",
+    "metric": "no NaN/Inf in logged losses",
+    "tpu": true,
+    "gpu": true,
+    "diff": 0,
+    "threshold": "none",
+    "pass": true
+   }
+  ],
+  "consistent": true
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": "#13, #12",
+ "opened_issue": null
+}

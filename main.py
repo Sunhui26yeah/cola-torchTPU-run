@@ -175,6 +175,8 @@ def evaluate_model(
     total_loss = total_loss / total_batches
 
     # Gather losses across all GPUs
+    if dist.get_backend() == "gloo":  # TorchTPU: gloo gathers host tensors only
+        total_loss = total_loss.cpu()
     gathered_losses = [torch.zeros_like(total_loss) for _ in range(world_size)]
     dist.all_gather(gathered_losses, total_loss)
     total_loss = sum([t.item() for t in gathered_losses]) / world_size
@@ -190,21 +192,31 @@ def main(args):
     global_rank = int(os.environ.get("RANK", os.environ.get("SLURM_PROCID")))
     local_rank = int(os.environ.get("LOCAL_RANK", os.environ.get("SLURM_PROCID")))
     world_size = int(os.environ["WORLD_SIZE"])
-    torch.cuda.set_device(local_rank)
+    # TorchTPU: run on the TPU when there is no CUDA device (the CUDA path is unchanged)
+    on_tpu = (
+        not torch.cuda.is_available()
+        and torch.accelerator.is_available()
+        and torch.accelerator.current_accelerator().type == "tpu"
+    )
+    if on_tpu:
+        torch.accelerator.set_device_index(local_rank)
+    else:
+        torch.cuda.set_device(local_rank)
 
     logger.info(
-        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.cuda.current_device()}"
+        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.accelerator.current_device_index() if on_tpu else torch.cuda.current_device()}"
     )
 
     dist.init_process_group(
-        backend="nccl",
+        backend="gloo" if on_tpu else "nccl",  # TorchTPU: no NCCL on the TPU VM
         rank=global_rank,
         world_size=world_size,
         timeout=datetime.timedelta(seconds=3600),
     )
 
     logger.info("Process group initialized")
-    device = f"cuda:{local_rank}"
+    device = f"tpu:{local_rank}" if on_tpu else f"cuda:{local_rank}"
+    accel = torch.accelerator if on_tpu else torch.cuda  # TorchTPU: memory statistics
 
     if args.total_batch_size is not None:
         if args.gradient_accumulation is None:
@@ -472,7 +484,8 @@ def main(args):
             total=args.num_training_steps - update_step, desc="Update steps", ncols=80
         )
 
-    if not args.single_gpu:
+    # TorchTPU: no DDP wrapper on the TPU (one process; DDP would only average gradients over 1 replica)
+    if not args.single_gpu and not on_tpu:
         model = torch.nn.parallel.DistributedDataParallel(
             model,
             device_ids=[local_rank],
@@ -489,10 +502,10 @@ def main(args):
     # TRAINING LOOP
     # ##############################
 
-    max_memory = torch.cuda.max_memory_allocated()
+    max_memory = accel.max_memory_allocated()
     if global_rank == 0:
         logger.info(f"Maximum memory allocated before training: {max_memory} bytes\n")
-    torch.cuda.reset_peak_memory_stats()
+    accel.reset_peak_memory_stats()
     # pdb.set_trace()
     for batch_idx, batch in enumerate(train_dataloader):
         if batch_idx // args.gradient_accumulation < update_step:
@@ -557,7 +570,7 @@ def main(args):
                 f"Saving model and optimizer to {current_model_directory}, update step {update_step}"
             )
             os.makedirs(args.save_dir, exist_ok=True)
-            model.module.save_pretrained(
+            (model.module if hasattr(model, "module") else model).save_pretrained(
                 current_model_directory, max_shard_size="100GB"
             )
 
@@ -625,8 +638,8 @@ def main(args):
         tokens_seen_before = tokens_seen
         batches_in_update = args.gradient_accumulation * world_size
 
-        max_memory = torch.cuda.max_memory_allocated()
-        torch.cuda.reset_peak_memory_stats()
+        max_memory = accel.max_memory_allocated()
+        accel.reset_peak_memory_stats()
 
         if global_rank == 0:
             wandb.log(
@@ -660,7 +673,7 @@ def main(args):
         )
         os.makedirs(args.save_dir, exist_ok=True)
 
-        model.module.save_pretrained(current_model_directory)
+        (model.module if hasattr(model, "module") else model).save_pretrained(current_model_directory)
 
         optimizer_checkpoint = {
             "optimizer": optimizer.state_dict(),
@@ -690,7 +703,7 @@ def main(args):
     import gc
 
     gc.collect()
-    torch.cuda.empty_cache()
+    accel.empty_cache()
 
     total_loss, evaluated_on_tokens = evaluate_model(
         model,
