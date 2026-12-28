@@ -1,0 +1,16 @@
+{
+ "attempt": 1,
+ "type": "smoke",
+ "sha": "3fa2f19",
+ "branch": "attempt-1",
+ "pr": 10,
+ "start_utc": "2026-12-28T04:31:48Z",
+ "end_utc": "2026-12-28T04:32:55Z",
+ "exit_code": 1,
+ "wall_time_s": 67.0,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "AttributeError: module 'torch._C' has no attribute '_cuda_setDevice'",
+ "fixes_issue": "#5",
+ "opened_issue": "#13"
+}
