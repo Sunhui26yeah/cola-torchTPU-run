@@ -1,0 +1,444 @@
+===== occurrence 1 at 2026-12-28T04:16:18Z =====
+Starting script
+2026-12-28 04:16:04.428 | INFO     | __main__:main:195 - Global rank 0, local rank 0, device: 0
+2026-12-28 04:16:04.430 | INFO     | __main__:main:206 - Process group initialized
+2026-12-28 04:16:04.430 | INFO     | __main__:main:218 - 2-1-512-256
+wandb: Using wandb-core as the SDK backend.  Please refer to https://wandb.me/wandb-core for more information.
+wandb: Tracking run with wandb version 0.19.1
+wandb: W&B syncing is set to `offline` in this directory.  
+wandb: Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+2026-12-28 04:16:04.855 | INFO     | __main__:main:244 - Using dist with rank 0 (only rank 0 will log)
+2026-12-28 04:16:04.855 | INFO     | __main__:main:245 - ****************************************
+2026-12-28 04:16:04.855 | INFO     | __main__:main:246 - Starting training with the arguments
+2026-12-28 04:16:04.855 | INFO     | __main__:main:248 - model_type                     cola
+2026-12-28 04:16:04.855 | INFO     | __main__:main:248 - run_name                       cola_60m-LR-0.006-smoke
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - wandb_project                  cola
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - model_config                   cola_configs/cola_60m.json
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - offline_mode                   False
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - continue_from                  None
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - batch_size                     256
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - gradient_accumulation          2
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - total_batch_size               512
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - max_length                     256
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - optimizer                      adamw
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - lr                             0.006
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - scheduler                      cosine
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - min_lr_ratio                   0.1
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - activation_checkpointing       False
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - weight_decay                   0.01
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - warmup_steps                   2000
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - eval_every                     50
+2026-12-28 04:16:04.856 | INFO     | __main__:main:248 - num_training_steps             60
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - max_train_tokens               None
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - save_every                     50
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - save_dir                       /home/<user>/runs/gpu_smoke/checkpoints
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - tags                           None
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - dtype                          bfloat16
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - workers                        8
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - seed                           42
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - name                           test
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - grad_clipping                  0.5
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - beta1                          0.0
+2026-12-28 04:16:04.857 | INFO     | __main__:main:248 - single_gpu                     False
+2026-12-28 04:16:04.857 | INFO     | __main__:main:249 - ****************************************
+2026-12-28 04:16:09.914 | INFO     | __main__:main:259 - Shuffling data with seed 42
+2026-12-28 04:16:10.308 | WARNING  | __main__:main:347 - Did not find training state in None, global step will start from zero
+2026-12-28 04:16:10.309 | INFO     | __main__:main:350 - ****************************************
+2026-12-28 04:16:11.120 | INFO     | __main__:main:431 - Running with cola
+
+2026-12-28 04:16:11.121 | INFO     | __main__:main:432 - 
+ColaForCausalLM(
+  (model): ColaModel(
+    (embed_tokens): Embedding(32000, 512, padding_idx=0)
+    (layers): ModuleList(
+      (0-7): 8 x ColaDecoderLayer(
+        (self_attn): ColaSdpaAttention(
+          (q_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (k_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (v_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (o_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (rotary_emb): LlamaRotaryEmbedding()
+        )
+        (mlp): ColaMLP(
+          (gate_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 1376]), bias: False
+            (lr_act): SiLU()
+          )
+          (up_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 1376]), bias: False
+            (lr_act): SiLU()
+          )
+          (down_proj): ColaLayer(
+            cola_a: torch.Size([1376, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (act_fn): SiLU()
+        )
+        (input_layernorm): LlamaRMSNorm((512,), eps=1e-06)
+        (post_attention_layernorm): LlamaRMSNorm((512,), eps=1e-06)
+      )
+    )
+    (norm): LlamaRMSNorm((512,), eps=1e-06)
+    (rotary_emb): LlamaRotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=512, out_features=32000, bias=False)
+)
+
+2026-12-28 04:16:11.122 | INFO     | __main__:main:433 - All params: 
+['model.embed_tokens.weight', 'model.layers.0.self_attn.q_proj.cola_a', 'model.layers.0.self_attn.q_proj.cola_b', 'model.layers.0.self_attn.k_proj.cola_a', 'model.layers.0.self_attn.k_proj.cola_b', 'model.layers.0.self_attn.v_proj.cola_a', 'model.layers.0.self_attn.v_proj.cola_b', 'model.layers.0.self_attn.o_proj.cola_a', 'model.layers.0.self_attn.o_proj.cola_b', 'model.layers.0.mlp.gate_proj.cola_a', 'model.layers.0.mlp.gate_proj.cola_b', 'model.layers.0.mlp.up_proj.cola_a', 'model.layers.0.mlp.up_proj.cola_b', 'model.layers.0.mlp.down_proj.cola_a', 'model.layers.0.mlp.down_proj.cola_b', 'model.layers.0.input_layernorm.weight', 'model.layers.0.post_attention_layernorm.weight', 'model.layers.1.self_attn.q_proj.cola_a', 'model.layers.1.self_attn.q_proj.cola_b', 'model.layers.1.self_attn.k_proj.cola_a', 'model.layers.1.self_attn.k_proj.cola_b', 'model.layers.1.self_attn.v_proj.cola_a', 'model.layers.1.self_attn.v_proj.cola_b', 'model.layers.1.self_attn.o_proj.cola_a', 'model.layers.1.self_attn.o_proj.cola_b', 'model.layers.1.mlp.gate_proj.cola_a', 'model.layers.1.mlp.gate_proj.cola_b', 'model.layers.1.mlp.up_proj.cola_a', 'model.layers.1.mlp.up_proj.cola_b', 'model.layers.1.mlp.down_proj.cola_a', 'model.layers.1.mlp.down_proj.cola_b', 'model.layers.1.input_layernorm.weight', 'model.layers.1.post_attention_layernorm.weight', 'model.layers.2.self_attn.q_proj.cola_a', 'model.layers.2.self_attn.q_proj.cola_b', 'model.layers.2.self_attn.k_proj.cola_a', 'model.layers.2.self_attn.k_proj.cola_b', 'model.layers.2.self_attn.v_proj.cola_a', 'model.layers.2.self_attn.v_proj.cola_b', 'model.layers.2.self_attn.o_proj.cola_a', 'model.layers.2.self_attn.o_proj.cola_b', 'model.layers.2.mlp.gate_proj.cola_a', 'model.layers.2.mlp.gate_proj.cola_b', 'model.layers.2.mlp.up_proj.cola_a', 'model.layers.2.mlp.up_proj.cola_b', 'model.layers.2.mlp.down_proj.cola_a', 'model.layers.2.mlp.down_proj.cola_b', 'model.layers.2.input_layernorm.weight', 'model.layers.2.post_attention_layernorm.weight', 'model.layers.3.self_attn.q_proj.cola_a', 'model.layers.3.self_attn.q_proj.cola_b', 'model.layers.3.self_attn.k_proj.cola_a', 'model.layers.3.self_attn.k_proj.cola_b', 'model.layers.3.self_attn.v_proj.cola_a', 'model.layers.3.self_attn.v_proj.cola_b', 'model.layers.3.self_attn.o_proj.cola_a', 'model.layers.3.self_attn.o_proj.cola_b', 'model.layers.3.mlp.gate_proj.cola_a', 'model.layers.3.mlp.gate_proj.cola_b', 'model.layers.3.mlp.up_proj.cola_a', 'model.layers.3.mlp.up_proj.cola_b', 'model.layers.3.mlp.down_proj.cola_a', 'model.layers.3.mlp.down_proj.cola_b', 'model.layers.3.input_layernorm.weight', 'model.layers.3.post_attention_layernorm.weight', 'model.layers.4.self_attn.q_proj.cola_a', 'model.layers.4.self_attn.q_proj.cola_b', 'model.layers.4.self_attn.k_proj.cola_a', 'model.layers.4.self_attn.k_proj.cola_b', 'model.layers.4.self_attn.v_proj.cola_a', 'model.layers.4.self_attn.v_proj.cola_b', 'model.layers.4.self_attn.o_proj.cola_a', 'model.layers.4.self_attn.o_proj.cola_b', 'model.layers.4.mlp.gate_proj.cola_a', 'model.layers.4.mlp.gate_proj.cola_b', 'model.layers.4.mlp.up_proj.cola_a', 'model.layers.4.mlp.up_proj.cola_b', 'model.layers.4.mlp.down_proj.cola_a', 'model.layers.4.mlp.down_proj.cola_b', 'model.layers.4.input_layernorm.weight', 'model.layers.4.post_attention_layernorm.weight', 'model.layers.5.self_attn.q_proj.cola_a', 'model.layers.5.self_attn.q_proj.cola_b', 'model.layers.5.self_attn.k_proj.cola_a', 'model.layers.5.self_attn.k_proj.cola_b', 'model.layers.5.self_attn.v_proj.cola_a', 'model.layers.5.self_attn.v_proj.cola_b', 'model.layers.5.self_attn.o_proj.cola_a', 'model.layers.5.self_attn.o_proj.cola_b', 'model.layers.5.mlp.gate_proj.cola_a', 'model.layers.5.mlp.gate_proj.cola_b', 'model.layers.5.mlp.up_proj.cola_a', 'model.layers.5.mlp.up_proj.cola_b', 'model.layers.5.mlp.down_proj.cola_a', 'model.layers.5.mlp.down_proj.cola_b', 'model.layers.5.input_layernorm.weight', 'model.layers.5.post_attention_layernorm.weight', 'model.layers.6.self_attn.q_proj.cola_a', 'model.layers.6.self_attn.q_proj.cola_b', 'model.layers.6.self_attn.k_proj.cola_a', 'model.layers.6.self_attn.k_proj.cola_b', 'model.layers.6.self_attn.v_proj.cola_a', 'model.layers.6.self_attn.v_proj.cola_b', 'model.layers.6.self_attn.o_proj.cola_a', 'model.layers.6.self_attn.o_proj.cola_b', 'model.layers.6.mlp.gate_proj.cola_a', 'model.layers.6.mlp.gate_proj.cola_b', 'model.layers.6.mlp.up_proj.cola_a', 'model.layers.6.mlp.up_proj.cola_b', 'model.layers.6.mlp.down_proj.cola_a', 'model.layers.6.mlp.down_proj.cola_b', 'model.layers.6.input_layernorm.weight', 'model.layers.6.post_attention_layernorm.weight', 'model.layers.7.self_attn.q_proj.cola_a', 'model.layers.7.self_attn.q_proj.cola_b', 'model.layers.7.self_attn.k_proj.cola_a', 'model.layers.7.self_attn.k_proj.cola_b', 'model.layers.7.self_attn.v_proj.cola_a', 'model.layers.7.self_attn.v_proj.cola_b', 'model.layers.7.self_attn.o_proj.cola_a', 'model.layers.7.self_attn.o_proj.cola_b', 'model.layers.7.mlp.gate_proj.cola_a', 'model.layers.7.mlp.gate_proj.cola_b', 'model.layers.7.mlp.up_proj.cola_a', 'model.layers.7.mlp.up_proj.cola_b', 'model.layers.7.mlp.down_proj.cola_a', 'model.layers.7.mlp.down_proj.cola_b', 'model.layers.7.input_layernorm.weight', 'model.layers.7.post_attention_layernorm.weight', 'model.norm.weight', 'lm_head.weight']
+
+2026-12-28 04:16:11.122 | INFO     | __main__:main:436 - Total params: 42.77M
+2026-12-28 04:16:11.123 | INFO     | __main__:main:439 - Total non-low-rank parameters: 32.78M
+2026-12-28 04:16:11.124 | INFO     | __main__:main:444 - Total low-rank parameters: 9.99M
+2026-12-28 04:16:11.124 | INFO     | __main__:main:448 - Trainable params: 42.77M
+2026-12-28 04:16:11.124 | INFO     | __main__:main:451 - Saving model to /home/<user>/runs/gpu_smoke/checkpoints every 50 update steps
+wandb: WARNING Saving files without folders. If you want to preserve subdirectories pass base_path to wandb.save, i.e. wandb.save("/mnt/folder/file.h5", base_path="/mnt")
+
+Update steps:   0%|                                      | 0/60 [00:00<?, ?it/s]2026-12-28 04:16:11.348 | INFO     | __main__:main:494 - Maximum memory allocated before training: 173102592 bytes
+
+Traceback (most recent call last):
+  File "/home/<user>/cola/main.py", line 726, in <module>
+    main(args)
+  File "/home/<user>/cola/main.py", line 518, in main
+    loss = model(**batch).loss
+           ^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/cola/cola/modeling_cola.py", line 1347, in forward
+    logits = self.lm_head(hidden_states[:, -num_logits_to_keep:, :])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 0 has a total capacity of 22.03 GiB of which 909.12 MiB is free. Including non-PyTorch memory, this process has 21.14 GiB memory in use. Of the allocated memory 20.05 GiB is allocated by PyTorch, and 554.98 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/<user>/cola/main.py", line 726, in <module>
+[rank0]:     main(args)
+[rank0]:   File "/home/<user>/cola/main.py", line 518, in main
+[rank0]:     loss = model(**batch).loss
+[rank0]:            ^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/cola/cola/modeling_cola.py", line 1347, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, -num_logits_to_keep:, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 0 has a total capacity of 22.03 GiB of which 909.12 MiB is free. Including non-PyTorch memory, this process has 21.14 GiB memory in use. Of the allocated memory 20.05 GiB is allocated by PyTorch, and 554.98 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[1;34mwandb[0m:
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /home/<user>/cola/wandb/offline-run-20261228_041604-ot0aa32o[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/offline-run-20261228_041604-ot0aa32o/logs[0m
+E1228 04:16:17.920000 1881 torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 1891) of binary: /home/<user>/venv_cola/bin/python
+Traceback (most recent call last):
+  File "/home/<user>/venv_cola/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/run.py", line 919, in main
+    run(args)
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/run.py", line 910, in run
+    elastic_launch(
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+main.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-28_04:16:17
+  host      : issta-g2.c.huis-project-477518.internal
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1891)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+
+
+===== occurrence 2 at 2026-12-28T04:17:07Z =====
+Starting script
+2026-12-28 04:16:56.202 | INFO     | __main__:main:195 - Global rank 0, local rank 0, device: 0
+2026-12-28 04:16:56.203 | INFO     | __main__:main:206 - Process group initialized
+2026-12-28 04:16:56.203 | INFO     | __main__:main:218 - 4-1-512-128
+wandb: Using wandb-core as the SDK backend.  Please refer to https://wandb.me/wandb-core for more information.
+wandb: Tracking run with wandb version 0.19.1
+wandb: W&B syncing is set to `offline` in this directory.  
+wandb: Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+2026-12-28 04:16:56.598 | INFO     | __main__:main:244 - Using dist with rank 0 (only rank 0 will log)
+2026-12-28 04:16:56.598 | INFO     | __main__:main:245 - ****************************************
+2026-12-28 04:16:56.598 | INFO     | __main__:main:246 - Starting training with the arguments
+2026-12-28 04:16:56.598 | INFO     | __main__:main:248 - model_type                     cola
+2026-12-28 04:16:56.598 | INFO     | __main__:main:248 - run_name                       cola_60m-LR-0.006-smoke
+2026-12-28 04:16:56.598 | INFO     | __main__:main:248 - wandb_project                  cola
+2026-12-28 04:16:56.598 | INFO     | __main__:main:248 - model_config                   cola_configs/cola_60m.json
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - offline_mode                   False
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - continue_from                  None
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - batch_size                     128
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - gradient_accumulation          4
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - total_batch_size               512
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - max_length                     256
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - optimizer                      adamw
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - lr                             0.006
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - scheduler                      cosine
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - min_lr_ratio                   0.1
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - activation_checkpointing       False
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - weight_decay                   0.01
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - warmup_steps                   2000
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - eval_every                     50
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - num_training_steps             60
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - max_train_tokens               None
+2026-12-28 04:16:56.599 | INFO     | __main__:main:248 - save_every                     50
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - save_dir                       /home/<user>/runs/gpu_smoke/checkpoints
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - tags                           None
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - dtype                          bfloat16
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - workers                        8
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - seed                           42
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - name                           test
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - grad_clipping                  0.5
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - beta1                          0.0
+2026-12-28 04:16:56.600 | INFO     | __main__:main:248 - single_gpu                     False
+2026-12-28 04:16:56.600 | INFO     | __main__:main:249 - ****************************************
+2026-12-28 04:17:01.537 | INFO     | __main__:main:259 - Shuffling data with seed 42
+2026-12-28 04:17:01.717 | WARNING  | __main__:main:347 - Did not find training state in None, global step will start from zero
+2026-12-28 04:17:01.717 | INFO     | __main__:main:350 - ****************************************
+2026-12-28 04:17:02.512 | INFO     | __main__:main:431 - Running with cola
+
+2026-12-28 04:17:02.513 | INFO     | __main__:main:432 - 
+ColaForCausalLM(
+  (model): ColaModel(
+    (embed_tokens): Embedding(32000, 512, padding_idx=0)
+    (layers): ModuleList(
+      (0-7): 8 x ColaDecoderLayer(
+        (self_attn): ColaSdpaAttention(
+          (q_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (k_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (v_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (o_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (rotary_emb): LlamaRotaryEmbedding()
+        )
+        (mlp): ColaMLP(
+          (gate_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 1376]), bias: False
+            (lr_act): SiLU()
+          )
+          (up_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 1376]), bias: False
+            (lr_act): SiLU()
+          )
+          (down_proj): ColaLayer(
+            cola_a: torch.Size([1376, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (act_fn): SiLU()
+        )
+        (input_layernorm): LlamaRMSNorm((512,), eps=1e-06)
+        (post_attention_layernorm): LlamaRMSNorm((512,), eps=1e-06)
+      )
+    )
+    (norm): LlamaRMSNorm((512,), eps=1e-06)
+    (rotary_emb): LlamaRotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=512, out_features=32000, bias=False)
+)
+
+2026-12-28 04:17:02.514 | INFO     | __main__:main:433 - All params: 
+['model.embed_tokens.weight', 'model.layers.0.self_attn.q_proj.cola_a', 'model.layers.0.self_attn.q_proj.cola_b', 'model.layers.0.self_attn.k_proj.cola_a', 'model.layers.0.self_attn.k_proj.cola_b', 'model.layers.0.self_attn.v_proj.cola_a', 'model.layers.0.self_attn.v_proj.cola_b', 'model.layers.0.self_attn.o_proj.cola_a', 'model.layers.0.self_attn.o_proj.cola_b', 'model.layers.0.mlp.gate_proj.cola_a', 'model.layers.0.mlp.gate_proj.cola_b', 'model.layers.0.mlp.up_proj.cola_a', 'model.layers.0.mlp.up_proj.cola_b', 'model.layers.0.mlp.down_proj.cola_a', 'model.layers.0.mlp.down_proj.cola_b', 'model.layers.0.input_layernorm.weight', 'model.layers.0.post_attention_layernorm.weight', 'model.layers.1.self_attn.q_proj.cola_a', 'model.layers.1.self_attn.q_proj.cola_b', 'model.layers.1.self_attn.k_proj.cola_a', 'model.layers.1.self_attn.k_proj.cola_b', 'model.layers.1.self_attn.v_proj.cola_a', 'model.layers.1.self_attn.v_proj.cola_b', 'model.layers.1.self_attn.o_proj.cola_a', 'model.layers.1.self_attn.o_proj.cola_b', 'model.layers.1.mlp.gate_proj.cola_a', 'model.layers.1.mlp.gate_proj.cola_b', 'model.layers.1.mlp.up_proj.cola_a', 'model.layers.1.mlp.up_proj.cola_b', 'model.layers.1.mlp.down_proj.cola_a', 'model.layers.1.mlp.down_proj.cola_b', 'model.layers.1.input_layernorm.weight', 'model.layers.1.post_attention_layernorm.weight', 'model.layers.2.self_attn.q_proj.cola_a', 'model.layers.2.self_attn.q_proj.cola_b', 'model.layers.2.self_attn.k_proj.cola_a', 'model.layers.2.self_attn.k_proj.cola_b', 'model.layers.2.self_attn.v_proj.cola_a', 'model.layers.2.self_attn.v_proj.cola_b', 'model.layers.2.self_attn.o_proj.cola_a', 'model.layers.2.self_attn.o_proj.cola_b', 'model.layers.2.mlp.gate_proj.cola_a', 'model.layers.2.mlp.gate_proj.cola_b', 'model.layers.2.mlp.up_proj.cola_a', 'model.layers.2.mlp.up_proj.cola_b', 'model.layers.2.mlp.down_proj.cola_a', 'model.layers.2.mlp.down_proj.cola_b', 'model.layers.2.input_layernorm.weight', 'model.layers.2.post_attention_layernorm.weight', 'model.layers.3.self_attn.q_proj.cola_a', 'model.layers.3.self_attn.q_proj.cola_b', 'model.layers.3.self_attn.k_proj.cola_a', 'model.layers.3.self_attn.k_proj.cola_b', 'model.layers.3.self_attn.v_proj.cola_a', 'model.layers.3.self_attn.v_proj.cola_b', 'model.layers.3.self_attn.o_proj.cola_a', 'model.layers.3.self_attn.o_proj.cola_b', 'model.layers.3.mlp.gate_proj.cola_a', 'model.layers.3.mlp.gate_proj.cola_b', 'model.layers.3.mlp.up_proj.cola_a', 'model.layers.3.mlp.up_proj.cola_b', 'model.layers.3.mlp.down_proj.cola_a', 'model.layers.3.mlp.down_proj.cola_b', 'model.layers.3.input_layernorm.weight', 'model.layers.3.post_attention_layernorm.weight', 'model.layers.4.self_attn.q_proj.cola_a', 'model.layers.4.self_attn.q_proj.cola_b', 'model.layers.4.self_attn.k_proj.cola_a', 'model.layers.4.self_attn.k_proj.cola_b', 'model.layers.4.self_attn.v_proj.cola_a', 'model.layers.4.self_attn.v_proj.cola_b', 'model.layers.4.self_attn.o_proj.cola_a', 'model.layers.4.self_attn.o_proj.cola_b', 'model.layers.4.mlp.gate_proj.cola_a', 'model.layers.4.mlp.gate_proj.cola_b', 'model.layers.4.mlp.up_proj.cola_a', 'model.layers.4.mlp.up_proj.cola_b', 'model.layers.4.mlp.down_proj.cola_a', 'model.layers.4.mlp.down_proj.cola_b', 'model.layers.4.input_layernorm.weight', 'model.layers.4.post_attention_layernorm.weight', 'model.layers.5.self_attn.q_proj.cola_a', 'model.layers.5.self_attn.q_proj.cola_b', 'model.layers.5.self_attn.k_proj.cola_a', 'model.layers.5.self_attn.k_proj.cola_b', 'model.layers.5.self_attn.v_proj.cola_a', 'model.layers.5.self_attn.v_proj.cola_b', 'model.layers.5.self_attn.o_proj.cola_a', 'model.layers.5.self_attn.o_proj.cola_b', 'model.layers.5.mlp.gate_proj.cola_a', 'model.layers.5.mlp.gate_proj.cola_b', 'model.layers.5.mlp.up_proj.cola_a', 'model.layers.5.mlp.up_proj.cola_b', 'model.layers.5.mlp.down_proj.cola_a', 'model.layers.5.mlp.down_proj.cola_b', 'model.layers.5.input_layernorm.weight', 'model.layers.5.post_attention_layernorm.weight', 'model.layers.6.self_attn.q_proj.cola_a', 'model.layers.6.self_attn.q_proj.cola_b', 'model.layers.6.self_attn.k_proj.cola_a', 'model.layers.6.self_attn.k_proj.cola_b', 'model.layers.6.self_attn.v_proj.cola_a', 'model.layers.6.self_attn.v_proj.cola_b', 'model.layers.6.self_attn.o_proj.cola_a', 'model.layers.6.self_attn.o_proj.cola_b', 'model.layers.6.mlp.gate_proj.cola_a', 'model.layers.6.mlp.gate_proj.cola_b', 'model.layers.6.mlp.up_proj.cola_a', 'model.layers.6.mlp.up_proj.cola_b', 'model.layers.6.mlp.down_proj.cola_a', 'model.layers.6.mlp.down_proj.cola_b', 'model.layers.6.input_layernorm.weight', 'model.layers.6.post_attention_layernorm.weight', 'model.layers.7.self_attn.q_proj.cola_a', 'model.layers.7.self_attn.q_proj.cola_b', 'model.layers.7.self_attn.k_proj.cola_a', 'model.layers.7.self_attn.k_proj.cola_b', 'model.layers.7.self_attn.v_proj.cola_a', 'model.layers.7.self_attn.v_proj.cola_b', 'model.layers.7.self_attn.o_proj.cola_a', 'model.layers.7.self_attn.o_proj.cola_b', 'model.layers.7.mlp.gate_proj.cola_a', 'model.layers.7.mlp.gate_proj.cola_b', 'model.layers.7.mlp.up_proj.cola_a', 'model.layers.7.mlp.up_proj.cola_b', 'model.layers.7.mlp.down_proj.cola_a', 'model.layers.7.mlp.down_proj.cola_b', 'model.layers.7.input_layernorm.weight', 'model.layers.7.post_attention_layernorm.weight', 'model.norm.weight', 'lm_head.weight']
+
+2026-12-28 04:17:02.514 | INFO     | __main__:main:436 - Total params: 42.77M
+2026-12-28 04:17:02.515 | INFO     | __main__:main:439 - Total non-low-rank parameters: 32.78M
+2026-12-28 04:17:02.515 | INFO     | __main__:main:444 - Total low-rank parameters: 9.99M
+2026-12-28 04:17:02.516 | INFO     | __main__:main:448 - Trainable params: 42.77M
+2026-12-28 04:17:02.516 | INFO     | __main__:main:451 - Saving model to /home/<user>/runs/gpu_smoke/checkpoints every 50 update steps
+wandb: WARNING Saving files without folders. If you want to preserve subdirectories pass base_path to wandb.save, i.e. wandb.save("/mnt/folder/file.h5", base_path="/mnt")
+
+Update steps:   0%|                                      | 0/60 [00:00<?, ?it/s]2026-12-28 04:17:02.748 | INFO     | __main__:main:494 - Maximum memory allocated before training: 173102592 bytes
+
+Traceback (most recent call last):
+  File "/home/<user>/cola/main.py", line 726, in <module>
+    main(args)
+  File "/home/<user>/cola/main.py", line 518, in main
+    loss = model(**batch).loss
+           ^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/cola/cola/modeling_cola.py", line 1351, in forward
+    loss = self.loss_function(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/transformers/loss/loss_utils.py", line 46, in ForCausalLMLoss
+    loss = fixed_cross_entropy(shift_logits, shift_labels, num_items_in_batch, ignore_index, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/transformers/loss/loss_utils.py", line 26, in fixed_cross_entropy
+    loss = nn.functional.cross_entropy(source, target, ignore_index=ignore_index, reduction=reduction)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/functional.py", line 3479, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.89 GiB. GPU 0 has a total capacity of 22.03 GiB of which 1.34 GiB is free. Including non-PyTorch memory, this process has 20.69 GiB memory in use. Of the allocated memory 19.86 GiB is allocated by PyTorch, and 287.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/<user>/cola/main.py", line 726, in <module>
+[rank0]:     main(args)
+[rank0]:   File "/home/<user>/cola/main.py", line 518, in main
+[rank0]:     loss = model(**batch).loss
+[rank0]:            ^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/cola/cola/modeling_cola.py", line 1351, in forward
+[rank0]:     loss = self.loss_function(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/transformers/loss/loss_utils.py", line 46, in ForCausalLMLoss
+[rank0]:     loss = fixed_cross_entropy(shift_logits, shift_labels, num_items_in_batch, ignore_index, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/transformers/loss/loss_utils.py", line 26, in fixed_cross_entropy
+[rank0]:     loss = nn.functional.cross_entropy(source, target, ignore_index=ignore_index, reduction=reduction)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/nn/functional.py", line 3479, in cross_entropy
+[rank0]:     return torch._C._nn.cross_entropy_loss(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.89 GiB. GPU 0 has a total capacity of 22.03 GiB of which 1.34 GiB is free. Including non-PyTorch memory, this process has 20.69 GiB memory in use. Of the allocated memory 19.86 GiB is allocated by PyTorch, and 287.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[1;34mwandb[0m:
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /home/<user>/cola/wandb/offline-run-20261228_041656-5gwnpkxl[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/offline-run-20261228_041656-5gwnpkxl/logs[0m
+E1228 04:17:07.535000 2607 torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 2618) of binary: /home/<user>/venv_cola/bin/python
+Traceback (most recent call last):
+  File "/home/<user>/venv_cola/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/run.py", line 919, in main
+    run(args)
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/run.py", line 910, in run
+    elastic_launch(
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/venv_cola/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+main.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-28_04:17:07
+  host      : issta-g2.c.huis-project-477518.internal
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 2618)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
