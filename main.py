@@ -190,10 +190,19 @@ def main(args):
     global_rank = int(os.environ.get("RANK", os.environ.get("SLURM_PROCID")))
     local_rank = int(os.environ.get("LOCAL_RANK", os.environ.get("SLURM_PROCID")))
     world_size = int(os.environ["WORLD_SIZE"])
-    torch.cuda.set_device(local_rank)
+    # TorchTPU: run on the TPU when there is no CUDA device (the CUDA path is unchanged)
+    on_tpu = (
+        not torch.cuda.is_available()
+        and torch.accelerator.is_available()
+        and torch.accelerator.current_accelerator().type == "tpu"
+    )
+    if on_tpu:
+        torch.accelerator.set_device_index(local_rank)
+    else:
+        torch.cuda.set_device(local_rank)
 
     logger.info(
-        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.cuda.current_device()}"
+        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.accelerator.current_device_index() if on_tpu else torch.cuda.current_device()}"
     )
 
     dist.init_process_group(
@@ -204,7 +213,7 @@ def main(args):
     )
 
     logger.info("Process group initialized")
-    device = f"cuda:{local_rank}"
+    device = f"tpu:{local_rank}" if on_tpu else f"cuda:{local_rank}"
 
     if args.total_batch_size is not None:
         if args.gradient_accumulation is None:
