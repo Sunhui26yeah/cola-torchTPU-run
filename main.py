@@ -481,7 +481,8 @@ def main(args):
             total=args.num_training_steps - update_step, desc="Update steps", ncols=80
         )
 
-    if not args.single_gpu:
+    # TorchTPU: no DDP wrapper on the TPU (one process; DDP would only average gradients over 1 replica)
+    if not args.single_gpu and not on_tpu:
         model = torch.nn.parallel.DistributedDataParallel(
             model,
             device_ids=[local_rank],
@@ -566,7 +567,7 @@ def main(args):
                 f"Saving model and optimizer to {current_model_directory}, update step {update_step}"
             )
             os.makedirs(args.save_dir, exist_ok=True)
-            model.module.save_pretrained(
+            (model.module if hasattr(model, "module") else model).save_pretrained(
                 current_model_directory, max_shard_size="100GB"
             )
 
@@ -669,7 +670,7 @@ def main(args):
         )
         os.makedirs(args.save_dir, exist_ok=True)
 
-        model.module.save_pretrained(current_model_directory)
+        (model.module if hasattr(model, "module") else model).save_pretrained(current_model_directory)
 
         optimizer_checkpoint = {
             "optimizer": optimizer.state_dict(),
