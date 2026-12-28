@@ -206,7 +206,7 @@ def main(args):
     )
 
     dist.init_process_group(
-        backend="nccl",
+        backend="gloo" if on_tpu else "nccl",  # TorchTPU: no NCCL on the TPU VM
         rank=global_rank,
         world_size=world_size,
         timeout=datetime.timedelta(seconds=3600),
