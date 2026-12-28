@@ -1,0 +1,25 @@
+{
+ "n_update_steps": 61,
+ "last_update_step": 61,
+ "first_step_loss": 10.438694953918457,
+ "mean_loss_last10": 7.767527437210083,
+ "mean_loss_last500": 9.260450980702384,
+ "evals": [
+  {
+   "step": 50,
+   "loss": 8.04806137084961,
+   "ppl": 3127.7255900461078
+  },
+  {
+   "step": 61,
+   "loss": 7.536561965942383,
+   "ppl": 1875.3713383999104
+  }
+ ],
+ "n_evals": 2,
+ "final_eval_loss": 7.536561965942383,
+ "final_eval_ppl": 1875.3713383999104,
+ "nonfinite_loss_steps": [],
+ "max_memory_last": 16079222784,
+ "mean_throughput_tokens_after10": 51400.741840136296
+}

@@ -1,0 +1,157 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798432634.189908    4787 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/<user>/venv_cola_tpu/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798432635.565891    4787 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798432635.567410    4787 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798432638.419710    4814 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/<user>/venv_cola_tpu/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798432639.738730    4814 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798432639.740273    4814 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers, 8-bit multiplication, and GPU quantization are unavailable.
+Starting script
+I0000 00:00:1798432641.056535    4814 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798432641.494641    4814 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+2026-12-28 04:37:21.496 | INFO     | __main__:main:206 - Global rank 0, local rank 0, device: 0
+2026-12-28 04:37:21.543 | INFO     | __main__:main:217 - Process group initialized
+2026-12-28 04:37:21.543 | INFO     | __main__:main:230 - 8-1-512-64
+wandb: Using wandb-core as the SDK backend.  Please refer to https://wandb.me/wandb-core for more information.
+wandb: Tracking run with wandb version 0.19.1
+wandb: W&B syncing is set to `offline` in this directory.  
+wandb: Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+2026-12-28 04:37:22.955 | INFO     | __main__:main:256 - Using dist with rank 0 (only rank 0 will log)
+2026-12-28 04:37:22.955 | INFO     | __main__:main:257 - ****************************************
+2026-12-28 04:37:22.955 | INFO     | __main__:main:258 - Starting training with the arguments
+2026-12-28 04:37:22.955 | INFO     | __main__:main:260 - model_type                     cola
+2026-12-28 04:37:22.955 | INFO     | __main__:main:260 - run_name                       cola_60m-LR-0.006-smoke
+2026-12-28 04:37:22.955 | INFO     | __main__:main:260 - wandb_project                  cola
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - model_config                   cola_configs/cola_60m.json
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - offline_mode                   False
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - continue_from                  None
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - batch_size                     64
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - gradient_accumulation          8
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - total_batch_size               512
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - max_length                     256
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - optimizer                      adamw
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - lr                             0.006
+2026-12-28 04:37:22.956 | INFO     | __main__:main:260 - scheduler                      cosine
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - min_lr_ratio                   0.1
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - activation_checkpointing       False
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - weight_decay                   0.01
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - warmup_steps                   2000
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - eval_every                     50
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - num_training_steps             60
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - max_train_tokens               None
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - save_every                     50
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - save_dir                       /home/<user>/runs/attempt-2/checkpoints
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - tags                           None
+2026-12-28 04:37:22.957 | INFO     | __main__:main:260 - dtype                          bfloat16
+2026-12-28 04:37:22.958 | INFO     | __main__:main:260 - workers                        8
+2026-12-28 04:37:22.958 | INFO     | __main__:main:260 - seed                           42
+2026-12-28 04:37:22.958 | INFO     | __main__:main:260 - name                           test
+2026-12-28 04:37:22.958 | INFO     | __main__:main:260 - grad_clipping                  0.5
+2026-12-28 04:37:22.958 | INFO     | __main__:main:260 - beta1                          0.0
+2026-12-28 04:37:22.958 | INFO     | __main__:main:260 - single_gpu                     False
+2026-12-28 04:37:22.958 | INFO     | __main__:main:261 - ****************************************
+2026-12-28 04:37:28.427 | INFO     | __main__:main:271 - Shuffling data with seed 42
+2026-12-28 04:37:29.263 | WARNING  | __main__:main:359 - Did not find training state in None, global step will start from zero
+2026-12-28 04:37:29.263 | INFO     | __main__:main:362 - ****************************************
+I0000 00:00:1798432649.737946    5145 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798432649.737979    5145 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+2026-12-28 04:37:30.284 | INFO     | __main__:main:443 - Running with cola
+
+2026-12-28 04:37:30.285 | INFO     | __main__:main:444 - 
+ColaForCausalLM(
+  (model): ColaModel(
+    (embed_tokens): Embedding(32000, 512, padding_idx=0)
+    (layers): ModuleList(
+      (0-7): 8 x ColaDecoderLayer(
+        (self_attn): ColaSdpaAttention(
+          (q_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (k_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (v_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (o_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (rotary_emb): LlamaRotaryEmbedding()
+        )
+        (mlp): ColaMLP(
+          (gate_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 1376]), bias: False
+            (lr_act): SiLU()
+          )
+          (up_proj): ColaLayer(
+            cola_a: torch.Size([512, 128]), cola_b: torch.Size([128, 1376]), bias: False
+            (lr_act): SiLU()
+          )
+          (down_proj): ColaLayer(
+            cola_a: torch.Size([1376, 128]), cola_b: torch.Size([128, 512]), bias: False
+            (lr_act): SiLU()
+          )
+          (act_fn): SiLU()
+        )
+        (input_layernorm): LlamaRMSNorm((512,), eps=1e-06)
+        (post_attention_layernorm): LlamaRMSNorm((512,), eps=1e-06)
+      )
+    )
+    (norm): LlamaRMSNorm((512,), eps=1e-06)
+    (rotary_emb): LlamaRotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=512, out_features=32000, bias=False)
+)
+
+2026-12-28 04:37:30.286 | INFO     | __main__:main:445 - All params: 
+['model.embed_tokens.weight', 'model.layers.0.self_attn.q_proj.cola_a', 'model.layers.0.self_attn.q_proj.cola_b', 'model.layers.0.self_attn.k_proj.cola_a', 'model.layers.0.self_attn.k_proj.cola_b', 'model.layers.0.self_attn.v_proj.cola_a', 'model.layers.0.self_attn.v_proj.cola_b', 'model.layers.0.self_attn.o_proj.cola_a', 'model.layers.0.self_attn.o_proj.cola_b', 'model.layers.0.mlp.gate_proj.cola_a', 'model.layers.0.mlp.gate_proj.cola_b', 'model.layers.0.mlp.up_proj.cola_a', 'model.layers.0.mlp.up_proj.cola_b', 'model.layers.0.mlp.down_proj.cola_a', 'model.layers.0.mlp.down_proj.cola_b', 'model.layers.0.input_layernorm.weight', 'model.layers.0.post_attention_layernorm.weight', 'model.layers.1.self_attn.q_proj.cola_a', 'model.layers.1.self_attn.q_proj.cola_b', 'model.layers.1.self_attn.k_proj.cola_a', 'model.layers.1.self_attn.k_proj.cola_b', 'model.layers.1.self_attn.v_proj.cola_a', 'model.layers.1.self_attn.v_proj.cola_b', 'model.layers.1.self_attn.o_proj.cola_a', 'model.layers.1.self_attn.o_proj.cola_b', 'model.layers.1.mlp.gate_proj.cola_a', 'model.layers.1.mlp.gate_proj.cola_b', 'model.layers.1.mlp.up_proj.cola_a', 'model.layers.1.mlp.up_proj.cola_b', 'model.layers.1.mlp.down_proj.cola_a', 'model.layers.1.mlp.down_proj.cola_b', 'model.layers.1.input_layernorm.weight', 'model.layers.1.post_attention_layernorm.weight', 'model.layers.2.self_attn.q_proj.cola_a', 'model.layers.2.self_attn.q_proj.cola_b', 'model.layers.2.self_attn.k_proj.cola_a', 'model.layers.2.self_attn.k_proj.cola_b', 'model.layers.2.self_attn.v_proj.cola_a', 'model.layers.2.self_attn.v_proj.cola_b', 'model.layers.2.self_attn.o_proj.cola_a', 'model.layers.2.self_attn.o_proj.cola_b', 'model.layers.2.mlp.gate_proj.cola_a', 'model.layers.2.mlp.gate_proj.cola_b', 'model.layers.2.mlp.up_proj.cola_a', 'model.layers.2.mlp.up_proj.cola_b', 'model.layers.2.mlp.down_proj.cola_a', 'model.layers.2.mlp.down_proj.cola_b', 'model.layers.2.input_layernorm.weight', 'model.layers.2.post_attention_layernorm.weight', 'model.layers.3.self_attn.q_proj.cola_a', 'model.layers.3.self_attn.q_proj.cola_b', 'model.layers.3.self_attn.k_proj.cola_a', 'model.layers.3.self_attn.k_proj.cola_b', 'model.layers.3.self_attn.v_proj.cola_a', 'model.layers.3.self_attn.v_proj.cola_b', 'model.layers.3.self_attn.o_proj.cola_a', 'model.layers.3.self_attn.o_proj.cola_b', 'model.layers.3.mlp.gate_proj.cola_a', 'model.layers.3.mlp.gate_proj.cola_b', 'model.layers.3.mlp.up_proj.cola_a', 'model.layers.3.mlp.up_proj.cola_b', 'model.layers.3.mlp.down_proj.cola_a', 'model.layers.3.mlp.down_proj.cola_b', 'model.layers.3.input_layernorm.weight', 'model.layers.3.post_attention_layernorm.weight', 'model.layers.4.self_attn.q_proj.cola_a', 'model.layers.4.self_attn.q_proj.cola_b', 'model.layers.4.self_attn.k_proj.cola_a', 'model.layers.4.self_attn.k_proj.cola_b', 'model.layers.4.self_attn.v_proj.cola_a', 'model.layers.4.self_attn.v_proj.cola_b', 'model.layers.4.self_attn.o_proj.cola_a', 'model.layers.4.self_attn.o_proj.cola_b', 'model.layers.4.mlp.gate_proj.cola_a', 'model.layers.4.mlp.gate_proj.cola_b', 'model.layers.4.mlp.up_proj.cola_a', 'model.layers.4.mlp.up_proj.cola_b', 'model.layers.4.mlp.down_proj.cola_a', 'model.layers.4.mlp.down_proj.cola_b', 'model.layers.4.input_layernorm.weight', 'model.layers.4.post_attention_layernorm.weight', 'model.layers.5.self_attn.q_proj.cola_a', 'model.layers.5.self_attn.q_proj.cola_b', 'model.layers.5.self_attn.k_proj.cola_a', 'model.layers.5.self_attn.k_proj.cola_b', 'model.layers.5.self_attn.v_proj.cola_a', 'model.layers.5.self_attn.v_proj.cola_b', 'model.layers.5.self_attn.o_proj.cola_a', 'model.layers.5.self_attn.o_proj.cola_b', 'model.layers.5.mlp.gate_proj.cola_a', 'model.layers.5.mlp.gate_proj.cola_b', 'model.layers.5.mlp.up_proj.cola_a', 'model.layers.5.mlp.up_proj.cola_b', 'model.layers.5.mlp.down_proj.cola_a', 'model.layers.5.mlp.down_proj.cola_b', 'model.layers.5.input_layernorm.weight', 'model.layers.5.post_attention_layernorm.weight', 'model.layers.6.self_attn.q_proj.cola_a', 'model.layers.6.self_attn.q_proj.cola_b', 'model.layers.6.self_attn.k_proj.cola_a', 'model.layers.6.self_attn.k_proj.cola_b', 'model.layers.6.self_attn.v_proj.cola_a', 'model.layers.6.self_attn.v_proj.cola_b', 'model.layers.6.self_attn.o_proj.cola_a', 'model.layers.6.self_attn.o_proj.cola_b', 'model.layers.6.mlp.gate_proj.cola_a', 'model.layers.6.mlp.gate_proj.cola_b', 'model.layers.6.mlp.up_proj.cola_a', 'model.layers.6.mlp.up_proj.cola_b', 'model.layers.6.mlp.down_proj.cola_a', 'model.layers.6.mlp.down_proj.cola_b', 'model.layers.6.input_layernorm.weight', 'model.layers.6.post_attention_layernorm.weight', 'model.layers.7.self_attn.q_proj.cola_a', 'model.layers.7.self_attn.q_proj.cola_b', 'model.layers.7.self_attn.k_proj.cola_a', 'model.layers.7.self_attn.k_proj.cola_b', 'model.layers.7.self_attn.v_proj.cola_a', 'model.layers.7.self_attn.v_proj.cola_b', 'model.layers.7.self_attn.o_proj.cola_a', 'model.layers.7.self_attn.o_proj.cola_b', 'model.layers.7.mlp.gate_proj.cola_a', 'model.layers.7.mlp.gate_proj.cola_b', 'model.layers.7.mlp.up_proj.cola_a', 'model.layers.7.mlp.up_proj.cola_b', 'model.layers.7.mlp.down_proj.cola_a', 'model.layers.7.mlp.down_proj.cola_b', 'model.layers.7.input_layernorm.weight', 'model.layers.7.post_attention_layernorm.weight', 'model.norm.weight', 'lm_head.weight']
+
+2026-12-28 04:37:30.286 | INFO     | __main__:main:448 - Total params: 42.77M
+2026-12-28 04:37:30.287 | INFO     | __main__:main:451 - Total non-low-rank parameters: 32.78M
+2026-12-28 04:37:30.287 | INFO     | __main__:main:456 - Total low-rank parameters: 9.99M
+2026-12-28 04:37:30.288 | INFO     | __main__:main:460 - Trainable params: 42.77M
+2026-12-28 04:37:30.288 | INFO     | __main__:main:463 - Saving model to /home/<user>/runs/attempt-2/checkpoints every 50 update steps
+wandb: WARNING Saving files without folders. If you want to preserve subdirectories pass base_path to wandb.save, i.e. wandb.save("/mnt/folder/file.h5", base_path="/mnt")
+Update steps:   0%|                                      | 0/60 [00:00<?, ?it/s]2026-12-28 04:37:30.291 | INFO     | __main__:main:507 - Maximum memory allocated before training: 152484864 bytes
+
+Update steps:   2%|▌                             | 1/60 [00:08<08:45,  8.91s/it]Update steps:   3%|█                             | 2/60 [00:12<05:18,  5.50s/it]Update steps:   5%|█▌                            | 3/60 [00:13<03:41,  3.89s/it]Update steps:   7%|██                            | 4/60 [00:15<02:55,  3.14s/it]Update steps:   8%|██▌                           | 5/60 [00:17<02:29,  2.72s/it]Update steps:  10%|███                           | 6/60 [00:19<02:13,  2.47s/it]Update steps:  12%|███▌                          | 7/60 [00:21<02:03,  2.32s/it]Update steps:  13%|████                          | 8/60 [00:23<01:55,  2.23s/it]Update steps:  15%|████▌                         | 9/60 [00:25<01:50,  2.16s/it]Update steps:  17%|████▊                        | 10/60 [00:27<01:45,  2.11s/it]Update steps:  18%|█████▎                       | 11/60 [00:29<01:41,  2.08s/it]Update steps:  20%|█████▊                       | 12/60 [00:31<01:38,  2.05s/it]Update steps:  22%|██████▎                      | 13/60 [00:33<01:35,  2.04s/it]Update steps:  23%|██████▊                      | 14/60 [00:35<01:33,  2.02s/it]Update steps:  25%|███████▎                     | 15/60 [00:37<01:30,  2.02s/it]Update steps:  27%|███████▋                     | 16/60 [00:39<01:28,  2.01s/it]Update steps:  28%|████████▏                    | 17/60 [00:41<01:25,  2.00s/it]Update steps:  30%|████████▋                    | 18/60 [00:43<01:23,  2.00s/it]Update steps:  32%|█████████▏                   | 19/60 [00:45<01:22,  2.00s/it]Update steps:  33%|█████████▋                   | 20/60 [00:47<01:19,  2.00s/it]Update steps:  35%|██████████▏                  | 21/60 [00:49<01:17,  1.99s/it]Update steps:  37%|██████████▋                  | 22/60 [00:51<01:15,  1.99s/it]Update steps:  38%|███████████                  | 23/60 [00:53<01:13,  2.00s/it]Update steps:  40%|███████████▌                 | 24/60 [00:55<01:12,  2.01s/it]Update steps:  42%|████████████                 | 25/60 [00:57<01:10,  2.01s/it]Update steps:  43%|████████████▌                | 26/60 [00:59<01:08,  2.00s/it]Update steps:  45%|█████████████                | 27/60 [01:01<01:06,  2.00s/it]Update steps:  47%|█████████████▌               | 28/60 [01:03<01:03,  1.99s/it]Update steps:  48%|██████████████               | 29/60 [01:05<01:01,  1.99s/it]Update steps:  50%|██████████████▌              | 30/60 [01:07<00:59,  1.99s/it]Update steps:  52%|██████████████▉              | 31/60 [01:09<00:57,  1.98s/it]Update steps:  53%|███████████████▍             | 32/60 [01:11<00:55,  1.97s/it]Update steps:  55%|███████████████▉             | 33/60 [01:13<00:53,  1.97s/it]Update steps:  57%|████████████████▍            | 34/60 [01:15<00:51,  1.96s/it]Update steps:  58%|████████████████▉            | 35/60 [01:17<00:49,  1.96s/it]Update steps:  60%|█████████████████▍           | 36/60 [01:19<00:46,  1.95s/it]Update steps:  62%|█████████████████▉           | 37/60 [01:21<00:44,  1.95s/it]Update steps:  63%|██████████████████▎          | 38/60 [01:23<00:42,  1.94s/it]Update steps:  65%|██████████████████▊          | 39/60 [01:25<00:40,  1.94s/it]Update steps:  67%|███████████████████▎         | 40/60 [01:27<00:38,  1.95s/it]Update steps:  68%|███████████████████▊         | 41/60 [01:29<00:36,  1.95s/it]Update steps:  70%|████████████████████▎        | 42/60 [01:31<00:35,  1.94s/it]Update steps:  72%|████████████████████▊        | 43/60 [01:33<00:33,  1.94s/it]Update steps:  73%|█████████████████████▎       | 44/60 [01:35<00:31,  1.94s/it]Update steps:  75%|█████████████████████▊       | 45/60 [01:37<00:29,  1.94s/it]Update steps:  77%|██████████████████████▏      | 46/60 [01:39<00:27,  1.94s/it]Update steps:  78%|██████████████████████▋      | 47/60 [01:41<00:25,  1.95s/it]Update steps:  80%|███████████████████████▏     | 48/60 [01:42<00:23,  1.94s/it]Update steps:  82%|███████████████████████▋     | 49/60 [01:44<00:21,  1.96s/it]Update steps:  83%|████████████████████████▏    | 50/60 [01:46<00:19,  1.96s/it]2026-12-28 04:39:17.185 | INFO     | __main__:main:569 - Saving model and optimizer to /home/<user>/runs/attempt-2/checkpoints/model_50, update step 50
+2026-12-28 04:39:17.903 | INFO     | __main__:main:607 - Performing evaluation at step 50
+2026-12-28 04:39:23.883 | INFO     | __main__:evaluate_model:130 - Loaded validation dataset in 5.98 seconds
+2026-12-28 04:39:23.886 | INFO     | __main__:evaluate_model:153 - Eval set prepared in 5.98 seconds
+2026-12-28 04:40:53.561 | INFO     | __main__:main:628 - Eval loss and perplexity at step 50: 8.04806137084961, 3127.7255900461078
+Update steps:  85%|████████████████████████▋    | 51/60 [03:25<04:37, 30.85s/it]Update steps:  87%|█████████████████████████▏   | 52/60 [03:27<02:57, 22.17s/it]Update steps:  88%|█████████████████████████▌   | 53/60 [03:28<01:52, 16.09s/it]Update steps:  90%|██████████████████████████   | 54/60 [03:30<01:10, 11.83s/it]Update steps:  92%|██████████████████████████▌  | 55/60 [03:32<00:44,  8.86s/it]Update steps:  93%|███████████████████████████  | 56/60 [03:34<00:27,  6.78s/it]Update steps:  95%|███████████████████████████▌ | 57/60 [03:36<00:15,  5.32s/it]Update steps:  97%|████████████████████████████ | 58/60 [03:38<00:08,  4.30s/it]Update steps:  98%|████████████████████████████▌| 59/60 [03:40<00:03,  3.59s/it]Update steps: 100%|█████████████████████████████| 60/60 [03:42<00:00,  3.09s/it]Update steps: 61it [03:44,  2.74s/it]                                           2026-12-28 04:41:14.634 | INFO     | __main__:main:519 - Reached max number of update steps (f60). Stopping training.
+Rank 0 stopping training.
+2026-12-28 04:41:14.853 | INFO     | __main__:main:665 - Training finished
+Update steps: 61it [03:44,  3.68s/it]
+2026-12-28 04:41:14.854 | INFO     | __main__:main:671 - Saving model and optimizer to /home/<user>/runs/attempt-2/checkpoints/model_61, update step 61
+2026-12-28 04:41:15.486 | INFO     | __main__:main:700 - Running final evaluation
+2026-12-28 04:41:20.615 | INFO     | __main__:evaluate_model:130 - Loaded validation dataset in 4.92 seconds
+2026-12-28 04:41:20.617 | INFO     | __main__:evaluate_model:153 - Eval set prepared in 4.92 seconds
+2026-12-28 04:42:49.316 | INFO     | __main__:main:728 - Eval loss and perplexity at step 61: 7.536561965942383, 1875.3713383999104
+2026-12-28 04:42:49.316 | INFO     | __main__:main:732 - Script finished successfully
+Rank 0 finished successfully
+[1;34mwandb[0m:
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /home/<user>/cola/wandb/offline-run-20261228_043722-vkrzznrv[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/offline-run-20261228_043722-vkrzznrv/logs[0m
+I0000 00:00:1798432970.490594    4814 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798432970.490631    4814 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=1455277
+num_cache_hits=1455142 {99.9%}
+num_compilations=135
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
